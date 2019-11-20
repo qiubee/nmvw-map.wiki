@@ -284,4 +284,4 @@ function transformData (data) {
 }
 ```
 
-Ik later uitzoeken hoe ik de opgehaalde data met deze functie kan opschonen.
+Ik wil later uitzoeken hoe ik de opgehaalde data met deze functie kan opschonen.
