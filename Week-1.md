@@ -285,3 +285,37 @@ function transformData (data) {
 ```
 
 Ik wil later uitzoeken hoe ik de opgehaalde data met deze functie kan opschonen.
+
+## Donderdag 21 november
+
+Ik ben vandaag verdergegaan met het transformeren van de data. Ik heb `d3.nest()` gebruikt om de landen en de categorieen van de landen te groeperen. Met de `key()` methode kon ik een groep maken van de landen per continent en een groep maken van de categorieen per land. Dit heb ik zo gedaan:
+
+```javascript
+d3.nest()
+    .key(function (d) { return d.continent; })
+    .key(function (d) { return d.country; })
+    .entries(normalizedData);
+```
+
+Daarna wilde ik bij het continent het aantal landen hebben. Ik heb daarvoor opgezocht hoe dat moest en zag dat je `.forEach` moet gebruiken. Daarmee heb ik de volgende code gemaakt:
+
+```javascript
+data.forEach(function (continent) {
+    continent.countries = continent.values.length;
+    return continent.countries;
+});
+```
+
+Hiermee maak ik een nieuw eigenschap aan (*countries*) met daarbij het aantal landen.
+
+Daarna ontdekte ik in de data dat de landen een engelse naam hadden, terwijl de namen van de continenten en categorieen in het nederlands waren. Ik wilde liever dat alles in dezelfde taal was, zodat er eenheid is in de data. Ik ben toen weer naar mijn SPARQL-query gaan kijken en wilde met GeoNames de nederlandse naam hebben. Ik ben gaan kijken in het .rdf-bestand van de landen. Ik zag daar dat je met `gn:alternateName` de alternatieve namen kon krijgen. Ik zag daarbij ook `lang` staan, wat betekent dat de naam van het land in verschillende talen zijn meegegeven. Ik wist nog van de stories van Ivo dat je kunt filteren op taal dus heb ik dat gebruikt. Om op taal te filteren heb ik de volgende code gemaakt:
+
+```SPARQL
+# zoekt Nederlandse naam van land
+?country gn:alternateName ?countryName .
+FILTER langMatches(lang(?countryName), "nl") .
+```
+
+Door dit toe te voegen aan mijn SPARQL-query die de continenten, landen, categorieen en het totaal aantal objecten zoekt, dacht ik dat ik de data binnen kon krijgen. Het tegenovergestelde was het geval. Ik kreeg in plaats van de data een time-out bericht. Daarom ga ik nu de landen in JavaScript maar zelf vertalen naar het Nederlands.
+
+Later in de middag kwam ook Rik langs. Hij vertelde dat hij wilde gaan kijken naar de projecten maar dat de titels van de projecten niet zeggen waar het project over gaat. Ik heb daarom in mijn readme de titel aangepast en heb daarbij een korte beschrijving gegeven van de visualisatie. Omdat ik dit deed op een andere branch en de master-branch nog niet geupdate was, heb ik de branch gemerged met de master-branch. Nu is de 'hoofdpagina' van de repo up-to-date.
