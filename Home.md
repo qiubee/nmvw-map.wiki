@@ -9,3 +9,5 @@ Dit is de wiki van frontend-data. Hierin staat het proces beschreven van het ont
 * **Proces**
    * [Week 1](https://github.com/qiubee/frontend-data/wiki/Week-1)
    * [Week 2](https://github.com/qiubee/frontend-data/wiki/Week-2)
+
+* **[SPARQL](https://github.com/qiubee/frontend-data/wiki/SPARQL)**
